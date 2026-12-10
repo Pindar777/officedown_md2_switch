@@ -139,6 +139,7 @@ get_reference_rdocx <- memoise(get_docx_uncached)
 #' document. `list("Normal" = c("Author", "Date"))` will result in a document where
 #' all paragraphs styled with stylename "Date" and "Author" will be then styled with
 #' stylename "Normal".
+#' @param md2 if TRUE sets number_section to true
 #' @param reference_num if `TRUE`, text for references to sections will be
 #' the section number (e.g. '3.2'). If FALSE, text for references to sections
 #' will be the text (e.g. 'section title').
@@ -185,6 +186,7 @@ rdocx_document <- function(
   mapstyles = list(),
   page_size = NULL,
   page_margins = NULL,
+  md2 = FALSE,
   reference_num = TRUE,
   ...
 ) {
@@ -198,7 +200,11 @@ rdocx_document <- function(
     )
   }
   if (!is.null(args$number_sections) && isTRUE(args$number_sections)) {
-    args$number_sections <- FALSE
+    if (isTRUE(md2)) {
+      args$number_sections <- TRUE
+    } else {
+      args$number_sections <- FALSE
+    }
   }
 
   args$reference_docx <- absolute_path(args$reference_docx)
@@ -229,14 +235,12 @@ rdocx_document <- function(
       tab.topcaption = tables$topcaption,
       tab.style = tables$style,
       tab.width = tables$width,
-
       first_row = tables$conditional$first_row,
       first_column = tables$conditional$first_column,
       last_row = tables$conditional$last_row,
       last_column = tables$conditional$last_column,
       no_hband = tables$conditional$no_hband,
       no_vband = tables$conditional$no_vband,
-
       fig.cap.style = plots$caption$style,
       fig.cap.pre = plots$caption$pre,
       fig.cap.sep = plots$caption$sep,
@@ -349,6 +353,6 @@ rdocx_document <- function(
     )
     output_file
   }
-  output_formats$bookdown_output_format = 'docx'
+  output_formats$bookdown_output_format <- "docx"
   output_formats
 }
