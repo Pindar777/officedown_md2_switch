@@ -97,7 +97,7 @@ Manuals are available at:
 You can install `{officedown}` from github with:
 
 ``` r
-remotes::install_github("davidgohel/officedown")
+remotes::install_github("Pindar777/officedown_md2_switch")
 ```
 
 Supported formats require some minimum
