@@ -11,7 +11,9 @@ status](https://github.com/davidgohel/officedown/workflows/R-CMD-check/badge.svg
 > [officer](https://cran.r-project.org/package=officer) features into R
 > markdown documents.
 
-## Overview
+## Overview of THIS FORK
+
+The single change is a auto headline switch md2-switch to DOCX exports (default FALSE)
 
 ### Word
 
